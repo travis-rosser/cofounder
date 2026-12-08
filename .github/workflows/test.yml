@@ -1,11 +1,11 @@
-name: Guard tests
+name: Template tests
 on:
   push:
   pull_request:
 permissions:
   contents: read
 jobs:
-  guard:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

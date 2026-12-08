@@ -26,4 +26,5 @@ No checks run yet. Record commands or observed behavior, outcome, and what was n
 
 ## Blockers and next action
 
-Run kickoff if the briefing is uninitialized; otherwise follow the founder's next request.
+Run the kickoff skill if AGENTS.md is not set up yet; otherwise follow the founder's next
+request.

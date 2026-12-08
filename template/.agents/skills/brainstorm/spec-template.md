@@ -2,7 +2,6 @@
 
 **Date:** <YYYY-MM-DD>
 **Status:** Draft | Accepted | Shipped | Abandoned
-**Plan:** `<YYYY-MM-DD-short-description-plan.md>` | none needed
 
 `Draft` means not yet accepted behavior. The founder's explicit instruction to build
 a clear scope can accept it; a document marked Draft alone does not authorize a build.

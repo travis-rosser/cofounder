@@ -1,6 +1,36 @@
 # Changes
 
-## 2026-09-23 — Simpler daily work, clearer continuity
+## 2026-12-08: Built on what Claude Code and Codex now do natively
+
+- **One instruction file, under 200 lines.** `COFOUNDER.md` is folded into `AGENTS.md`.
+  `CLAUDE.md` and `GEMINI.md` now import only `AGENTS.md`, so Claude Code loads about 160
+  lines instead of 276, and Codex reads the whole working agreement instead of a pointer
+  to it. A test keeps it under 200 lines.
+- **Procedures are skills.** Kickoff, brainstorm, build, review, design, QA, launch and
+  parallel work now live in `.agents/skills/` in the open Agent Skills format. Codex reads
+  them there and Claude Code through links in `.claude/skills/`. They load only when a
+  task needs them, so they cost nothing the rest of the time.
+- **Custom slash commands removed.** Claude Code folded commands into skills, and Codex
+  never had them. Every skill can still be called by name.
+- **Hooks that help instead of guard.** A start-up hook shows the resume note and Git
+  state at the beginning of every session. A stop hook runs `scripts/check` when the agent
+  tries to finish and sends it back if the check fails. Both are plain `sh`, shared by
+  Claude Code and Codex, and need no Python.
+- **Git guard removed.** Both tools now give parallel agents their own worktrees. The
+  guard covered only some edits and needed Python; the `parallel` skill states the rules
+  plainly instead.
+- **Fewer docs, each with one job.** `ARCHITECTURE.md` is gone (agents read the code
+  itself). `UPDATES.md` and `HELP-ARTICLES.md` became the Small fixes and Users will ask
+  sections of `BACKLOG.md`. Plans and session logs are covered by specs and Git history.
+  The spec template moved into the brainstorm skill. Design-system notes go in
+  `docs/DESIGN.md`, created with the first screen.
+- **Personal agent settings stay local.** `.claude/settings.local.json` and
+  `CLAUDE.local.md` are ignored.
+- **Tests cover the new pieces.** The hooks are tested in real Git repositories, and the
+  template's structure (line limit, skill format, links, hook config) is checked on every
+  push.
+
+## 2026-09-23: Simpler daily work, clearer continuity
 
 - **Support one agent or several.** One agent can work in one folder. Concurrent writers
   get separate working copies, task notes, and one integration owner.

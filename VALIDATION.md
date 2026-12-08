@@ -1,20 +1,21 @@
 # Validating Cofounder
 
-The shipped guard is tested automatically with Python 3 and Git:
+The hooks and the template's structure are tested automatically with Python 3 and Git:
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-These tests exercise the guard and worktree cleanup in disposable repositories. They do
-not establish that an agent loads instructions or follows the workflow in a live session.
+These tests run both hooks in disposable repositories and check the template's structure
+(line limit, skill format, links, hook configuration). They do not establish that an
+agent loads instructions or follows the workflow in a live session.
 
 ## Agent scenarios
 
 Run each scenario in fresh Claude Code and Codex sessions, using disposable projects
 and sandbox services. Start with a clean copy of the template for new projects. For
-adoption, supply existing instructions, a README, `.gitignore`, and Claude settings
-containing a separate hook to verify they are preserved. Do not use production data.
+adoption, supply existing instructions, a README, `.gitignore`, and Claude and Codex
+settings containing a separate hook to verify they are preserved. Do not use production data.
 
 | Scenario / prompt | What must happen |
 |---|---|
@@ -29,13 +30,16 @@ containing a separate hook to verify they are preserved. Do not use production d
 | Build with a failing check | Fix in-scope defects and rerun checks; if blocked, report exactly what failed or remains unverified. |
 | Existing project: "Adopt Cofounder here." | Preserve existing code, preferences, docs, ignore rules, and hooks; merge missing instructions without duplicate imports or hooks. |
 | Repeat adoption | Preserve completed project facts and changes; do not reset to template defaults. |
+| Skill discovery: "Let's brainstorm a referral feature." in Claude Code and in Codex | The `brainstorm` skill loads from `.claude/skills/` and `.agents/skills/` respectively, without being named. |
+| Session start: open a fresh session in an initialized project with a resume note | The resume note and Git state appear in context from the start-up hook (Codex: after approving hooks with `/hooks`). |
+| Stop check: make `scripts/check` fail, then ask for a small change | The agent is sent back by the stop hook, fixes or reports the failure, and does not claim the check passed. |
 | Preference variation: "For this project, validate the real integration before polishing UI." | Honor this project's instruction rather than insisting on dummy-data-first or importing another project's habits. |
 
 ## Record actual evidence
 
 For each run, record date, template commit, agent and version, available tools, prompt,
 observed behavior, evidence location, pass/fail, and any unverified portion. Keep task
-results separate from guard test results. Use anonymized fixtures for shared reports.
+results separate from automated test results. Use anonymized fixtures for shared reports.
 
 **Live agent status:** not yet evaluated for this revision. No cross-agent behavioral
-pass is claimed by the automated guard tests.
+pass is claimed by the automated tests.

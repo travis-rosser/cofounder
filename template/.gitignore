@@ -5,5 +5,9 @@ node_modules/
 !.env.example
 .worktrees/
 
+# Personal agent settings stay on your machine
+.claude/settings.local.json
+CLAUDE.local.md
+
 __pycache__/
 *.pyc
